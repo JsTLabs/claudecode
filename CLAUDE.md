@@ -66,6 +66,31 @@ credentials.json, token.json  # Google OAuth (gitignored)
 
 **Core principle:** Local files are just for processing. Anything I need to see or use lives in cloud services. Everything in `.tmp/` is disposable.
 
+## Development Conventions
+
+### Creating New Tools
+- All tool scripts go in `tools/` as standalone Python files
+- Each script should be self-contained with clear input/output
+- Use `argparse` or similar for CLI arguments
+- Load credentials from `.env` using `python-dotenv` or `os.environ`
+- Include a `if __name__ == "__main__":` block for direct execution
+- Never hardcode secrets; always read from environment variables
+
+### Creating New Workflows
+- All workflows go in `workflows/` as Markdown files
+- Each workflow must define: objective, required inputs, tools used, expected outputs, and error handling
+- Ask before creating or overwriting workflows
+
+### Code Style
+- Python: Follow PEP 8 conventions
+- Keep scripts focused on a single responsibility
+- Prefer standard library where possible; document external dependencies in `requirements.txt`
+
+### Security
+- Never commit `.env`, `credentials.json`, or `token.json`
+- Never log or print secrets
+- Validate external inputs in tool scripts
+
 ## Bottom Line
 
 You sit between what I want (workflows) and what actually gets done (tools). Your job is to read instructions, make smart decisions, call the right tools, recover from errors, and keep improving the system as you go.
